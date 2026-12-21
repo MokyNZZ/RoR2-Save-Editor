@@ -82,20 +82,24 @@ def ProfileSelector():
                 print(f" - {f}")
             print("\n")
 
-        print("Select a profile:\n")
-        for i, (name, file_path) in enumerate(FoundNames, start=1):
-            print(f"{i}. {name} (from {file_path})")
+        if len(FoundNames) == 1:                                # if there is only one account, choose that one automatically
+            selected_name, selected_file = FoundNames[0]
+            break
+        else:                                                   # else let the user decide
+            print("Select a profile:\n")
+            for i, (name, file_path) in enumerate(FoundNames, start=1):
+                print(f"{i}. {name} (from {file_path})")
 
-        choice = input("\nEnter the number of the profile you want to edit: ").strip()
-        if choice.isdigit():
-            choice = int(choice)
-            if 1 <= choice <= len(FoundNames):
-                selected_name, selected_file = FoundNames[choice - 1]
-                break
+            choice = input("\nEnter the number of the profile you want to edit: ").strip()
+            if choice.isdigit():
+                choice = int(choice)
+                if 1 <= choice <= len(FoundNames):
+                    selected_name, selected_file = FoundNames[choice - 1]
+                    break
+                else:
+                    print("Invalid selection.")
             else:
-                print("Invalid selection.")
-        else:
-            print("Invalid input.")
+                print("Invalid input.")
 
     clear_console()
 

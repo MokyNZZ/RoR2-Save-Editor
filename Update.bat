@@ -1,9 +1,18 @@
 @echo off
 Title Git Updater
-echo You must have git installed and on PATH to use the update script. Continue if this is fine, die if it is not
-echo or you could download it from https://github.com/git-for-windows/git/releases/tag/v2.52.0.windows.1 or something smh
-pause
+
+where git >nul 2>&1
+if %errorlevel% neq 0 (
+    echo Git is not installed or is not on PATH.
+    echo Please download Git from:
+    echo https://github.com/git-for-windows/git/releases/tag/v2.52.0.windows.1
+    pause
+    exit /b 1
+)
+
 git init
 git pull https://github.com/MokyNZZ/RoR2-Save-Editor
+
+echo.
 echo Done updating!
 pause
