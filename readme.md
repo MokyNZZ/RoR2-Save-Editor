@@ -1,3 +1,5 @@
+# Up to date as of 12 November 2026, at 21:03
+
 # To Do
 - Check that the profile has rebirth unlocked
 - Let the user use the backups without having to go into file explorer
